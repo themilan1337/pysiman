@@ -1,0 +1,21 @@
+{
+ "stata_cells": 126,
+ "stata_max_rel_diff_estimate": 2.443716404959617e-05,
+ "stata_max_rel_diff_mcse": 4.099844078455152e-05,
+ "r_step": "R step not run here: Rscript not found",
+ "mi_cover_clean": {
+  "MCAR": 94.7,
+  "MAR": 94.4,
+  "MNAR": 93.4
+ },
+ "mi_cover_with_errors": {
+  "MCAR": 85.4,
+  "MAR": 84.2,
+  "MNAR": 84.5
+ },
+ "mi_relerror_with_errors": {
+  "MCAR": -17.2,
+  "MAR": -16.0,
+  "MNAR": -18.2
+ }
+}

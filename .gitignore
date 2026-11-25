@@ -1,0 +1,8 @@
+data/raw/
+data/cache/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+results/example_zipplot.png
