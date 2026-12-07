@@ -90,6 +90,9 @@ if shutil.which("Rscript"):
         if r_ok.returncode == 0
         else f"R step not run here: {r_ok.stderr.strip()[-200:]}"
     )
+    if r_ok.returncode == 0:  # worked examples by hand in R, then the difference tables against pysiman
+        subprocess.run(["Rscript", str(ROOT / "r" / "worked_examples.R")], cwd=ROOT, check=True, capture_output=True)
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "compare_rsimsum.py")], cwd=ROOT, check=True)
 else:
     r_line = "R step not run here: Rscript not found"
 summary = {

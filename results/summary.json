@@ -2,7 +2,7 @@
  "stata_cells": 126,
  "stata_max_rel_diff_estimate": 2.443716404959617e-05,
  "stata_max_rel_diff_mcse": 4.099844078455152e-05,
- "r_step": "R step not run here: Rscript not found",
+ "r_step": "rsimsum 0.13.1 on R version 4.6.2 (2026-10-29)",
  "mi_cover_clean": {
   "MCAR": 94.7,
   "MAR": 94.4,

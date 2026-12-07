@@ -30,7 +30,7 @@ ps.zipplot(sim)
 ps.nestloop(perf, "empse", target="effect", stagger=0.05)
 ```
 
-`df` is a long pandas data frame: one row per repetition, data-generating mechanism (dgm), target and method. A runnable example is `examples/quickstart.py`; `r/rsimsum_check.R` is an R script that runs rsimsum on the same data for comparison.
+`df` is a long pandas data frame: one row per repetition, data-generating mechanism (dgm), target and method. A runnable example is `examples/quickstart.py`; `r/rsimsum_check.R` and `r/worked_examples.R` are R scripts that run rsimsum and base R on the same data for comparison (see "R worked examples").
 
 ## What is ported
 
@@ -63,14 +63,36 @@ Only `simcheck.dta` has Stata's numbers to check against. The nested loop plot w
 
 `results/` holds the output of the last run: performance tables as CSV, `rsimsum_*.csv` (rsimsum's output, written by `r/rsimsum_check.R`), the zip plot and the nested loop plots.
 
+## R worked examples
+
+These commands reproduce the comparison with R (R 4.6.2 and rsimsum 0.13.1 gave the numbers below; siman has no CRAN package, so rsimsum is the R side):
+
+```
+Rscript -e 'install.packages("rsimsum", repos = "https://cloud.r-project.org")'
+uv run python scripts/export_csv.py   # writes data/cache/*.csv, so R reads the same numbers as Python
+Rscript r/rsimsum_check.R             # rsimsum on both files -> results/rsimsum_*.csv
+Rscript r/worked_examples.R           # every measure by hand in base R (bias, empirical SE, model SE, coverage, power, with Monte Carlo SEs) -> results/r_by_hand_simcheck.csv
+uv run python scripts/compare_rsimsum.py   # the difference tables -> results/diff_*.csv
+```
+
+`r/worked_examples.R` is commented line by line: part A computes the measures in base R, part B asks rsimsum for them and stops if the two differ by more than 1e-9, part C shows the power difference below.
+
+What the difference tables (`results/diff_rsimsum_summary.csv` per measure, `diff_rsimsum_simcheck.csv` and `diff_rsimsum_extended.csv` per cell) show, with a tolerance of 1e-6 relative:
+
+- `extendedtestdata.dta`: all 1,188 values of the 11 measures rsimsum has agree, the largest absolute difference is 1.4e-12; 960 of them carry a Monte Carlo SE in rsimsum (it has none for the mean and the counts) and all 960 agree to 1.3e-7 or better. `rmse` (not in rsimsum) is compared as the square root of rsimsum's `mse`: 108 more cells agree.
+- `simcheck.dta`: 99 cells (11 measures x 9). 96 agree, the largest absolute difference is 2.3e-13; the 72 Monte Carlo SEs agree except for the 3 below. `sereps` and `ciwidth` are not in rsimsum.
+- The 3 cells that differ are power for the MI method: 5.8, 5.5 and 6.8 per cent in rsimsum, 5.6, 5.3 and 6.6 in pysiman (MAR, MCAR, MNAR). `results/diff_power_mi.csv` shows why: calculating power by hand in R with each repetition's df gives pysiman's number (and Stata's printed table), and with normal quantiles gives rsimsum's, to 1e-9. rsimsum takes one `power_df` for the whole run, so it cannot use a df column. That is a missing option, already tracked as [rsimsum issue 35](https://github.com/ellessenne/rsimsum/issues/35) (with a reproducible example); it is not an error in either program.
+
+`tests/test_rsimsum_diff.py` pins the committed tables.
+
 ## Tests and data
 
 ```
-uv run pytest -q                      # 13 tests
+uv run pytest -q                      # 17 tests
 uv run python scripts/run_all.py      # recomputes everything in results/ (the R step runs only if Rscript is found)
 ```
 
-The tests and `run_all.py` download `simcheck.dta`, `extendedtestdata.dta` and `test_table.log` from github.com/UCL/siman into `data/raw/` on first use (about 5 MB, git-ignored; the siman test data are not copied into this repository). The R step needs `install.packages("rsimsum")`.
+The tests and `run_all.py` download `simcheck.dta`, `extendedtestdata.dta` and `test_table.log` from github.com/UCL/siman into `data/raw/` on first use (about 5 MB, git-ignored; the siman test data are not copied into this repository). The R step needs `install.packages("rsimsum")`; `run_all.py` then also runs `r/worked_examples.R` and `scripts/compare_rsimsum.py`.
 
 ## Sources
 

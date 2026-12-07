@@ -1,0 +1,29 @@
+dataset,measure,cells,cells_agree,cells_explained,max_abs_diff,max_rel_diff,mcse_cells,max_mcse_abs_diff,status
+simcheck.dta,estreps,9,9,0,0.0,0.0,0,,agrees to 1e-6 relative
+simcheck.dta,mean,9,9,0,3.608224830031759e-16,3.865862986247731e-12,0,,agrees to 1e-6 relative
+simcheck.dta,bias,9,9,0,3.608224830031759e-16,2.6695110869051595e-15,9,4.683753385137379e-17,agrees to 1e-6 relative
+simcheck.dta,pctbias,9,9,0,,,0,,undefined in both (the true value is 0)
+simcheck.dta,empse,9,9,0,6.661338147750939e-16,1.328794302961255e-15,9,4.163336342344337e-17,agrees to 1e-6 relative
+simcheck.dta,mse,9,9,0,4.996003610813204e-16,2.646442872557656e-15,9,4.163336342344337e-17,agrees to 1e-6 relative
+simcheck.dta,relprec,9,9,0,2.3447910280083306e-13,1.940462606723996e-14,9,9.42903752875824e-08,agrees to 1e-6 relative
+simcheck.dta,modelse,9,9,0,1.1102230246251565e-15,2.124147570690747e-15,9,3.469446951953614e-18,agrees to 1e-6 relative
+simcheck.dta,relerror,9,9,0,1.4699352846037073e-13,4.904018392383376e-14,9,5.329070518200751e-15,agrees to 1e-6 relative
+simcheck.dta,cover,9,9,0,0.0,0.0,9,1.4432899320127035e-15,agrees to 1e-6 relative
+simcheck.dta,power,9,6,3,0.0,0.0,9,4.440892098500626e-16,"explained: rsimsum power uses normal quantiles, siman uses each repetition's df"
+simcheck.dta,rmse,9,9,0,5.551115123125783e-16,1.277615359103011e-15,0,,agrees to 1e-6 relative
+extendedtestdata.dta,estreps,108,108,0,0.0,0.0,0,,agrees to 1e-6 relative
+extendedtestdata.dta,mean,108,108,0,4.884981308350689e-15,2.0925418042155064e-14,0,,agrees to 1e-6 relative
+extendedtestdata.dta,bias,108,108,0,3.122502256758253e-17,8.394810332444471e-15,108,2.6020852139652106e-17,agrees to 1e-6 relative
+extendedtestdata.dta,pctbias,108,108,0,4.884981308350689e-15,8.312446155597846e-15,96,4.884981308350689e-15,agrees to 1e-6 relative
+extendedtestdata.dta,empse,108,108,0,8.049116928532385e-16,5.815163499256782e-15,108,1.3444106938820255e-17,agrees to 1e-6 relative
+extendedtestdata.dta,mse,108,108,0,4.163336342344337e-16,9.494200286433207e-15,108,5.204170427930421e-18,agrees to 1e-6 relative
+extendedtestdata.dta,relprec,108,108,0,1.4166445794216997e-12,3.084119461432925e-13,108,1.33346727532948e-07,agrees to 1e-6 relative
+extendedtestdata.dta,modelse,108,108,0,8.881784197001252e-16,6.287816119302333e-15,108,1.1926223897340549e-18,agrees to 1e-6 relative
+extendedtestdata.dta,relerror,108,108,0,3.446132268436486e-13,7.191428220249969e-12,108,1.1102230246251565e-14,agrees to 1e-6 relative
+extendedtestdata.dta,cover,108,108,0,0.0,0.0,108,1.4432899320127035e-15,agrees to 1e-6 relative
+extendedtestdata.dta,power,108,108,0,0.0,0.0,108,4.884981308350689e-15,agrees to 1e-6 relative
+extendedtestdata.dta,rmse,108,108,0,9.992007221626409e-16,4.771568743940083e-15,0,,agrees to 1e-6 relative
+simcheck.dta,sereps,0,0,0,,,0,,not in rsimsum
+simcheck.dta,ciwidth,0,0,0,,,0,,not in rsimsum
+extendedtestdata.dta,sereps,0,0,0,,,0,,not in rsimsum
+extendedtestdata.dta,ciwidth,0,0,0,,,0,,not in rsimsum
